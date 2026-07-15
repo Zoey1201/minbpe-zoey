@@ -2,8 +2,8 @@ def __init__(self):
     self.merges = {}
     self.vocab = {}
 
-def get_stats(ids):
-    counts = {}
+def get_stats(ids, counts=None):
+    counts = {} if counts is None else counts
     for i in range(len(ids) - 1):
         pair = (ids[i], ids[i + 1])
         counts[pair] = counts.get(pair, 0) + 1
