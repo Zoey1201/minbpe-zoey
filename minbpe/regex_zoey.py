@@ -32,7 +32,7 @@ class RegexTokenizer(Tokenizer):
         self.vocab = vocab
 
     def encode(self, text):
-        chunks = re.findall(self.pattern, text)
+        chunks = re.findall(self.pattern, text)  ##findall() 是 **Python 正则表达式（re 模块）**中，找到字符串中所有符合某个模式（pattern）的内容，并返回一个列表。
         ids = []
         for ch in chunks:
             chunk_ids = list(ch.encode("utf-8"))
