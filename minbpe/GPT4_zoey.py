@@ -39,7 +39,7 @@ def recover_merges(mergeable_ranks):
 
 class GPT4Tokenizer(RegexTokenizer):
     def __init__(self):
-        super().__init__()
+        super().__init__()  # 先跑父类的出厂设置(见下)
         self.pattern = re.compile(GPT4_SPLIT_PATTERN)          # 换成 GPT-4 的 pattern
         enc = tiktoken.get_encoding("cl100k_base")
         ranks = enc._mergeable_ranks
